@@ -551,7 +551,7 @@ These can then also be run using the same `rosrun` method.
 
 This completes the tutorial for the Week 1 lab session.
 
-**Remember to save your settings with `wsl_ros backup` once you're done!**
+**Remember to save your files and settings with `wsl_ros backup` once you're done!**
 <p align="center">
   <strong>Navigating This Wiki:</strong><br />
   <a href="Getting-Started">← Getting Started </a> |
