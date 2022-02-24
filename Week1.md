@@ -1,8 +1,17 @@
 # MDK Overview
 
-## Introduction
+### Quick Links
 
-### A quick demonstration
+1. [A quick demonstration](#demo)
+1. [ROS refresher](#refresh)
+    1. [Python](#python)
+1. [MDK structure](#struct)
+1. [Worked Example: MiRo playing with the toy ball][#worked1]
+    1. [Shebang line](#shebang)
+
+<a name="demo" />
+
+## A quick demonstration
 Now that you've gone through the `Getting Started` page you should have an open *WSL-ROS* terminal window with the MiRo Developer Kit environment variables.
 Let's start with a quick demonstration, by launch the Gazebo simulator with MiRo and opening up an interactive GUI to control it.
 You'll need to have three terminal windows (or tabs) opened and execute the following commands:
@@ -16,6 +25,8 @@ The `miro_sim` command in terminals 2 is a shorthand for changing the folder to 
 All the MDK files live in a dedicated (soft-linked) folder, located in the user's home directory: `~/mdk`
 
 > When developing programs be careful to use the MDK catkin workspace at `~/mdk/catkin_ws`, not the TB3 workspace at `~/catkin_ws`!
+
+<a name="refresh" />
 
 ## ROS refresher
 MiRo uses the [Robot Operating System](https://www.ros.org/) (ROS) as middleware to manage communication of data between program code and robot sensors and effectors.
@@ -39,6 +50,8 @@ The [`rostopic`](http://wiki.ros.org/rostopic) and [`rosmsg`](http://wiki.ros.or
 
 All ROS topics are available to all nodes on the network; any node may _publish_ (send data to) a topic of any name and may similarly _subscribe_ to (request data from) any topic.
 For more information, see the [ROS Computation Graph](http://wiki.ros.org/ROS/Concepts#ROS_Computation_Graph_Level) section of the ROS Wiki.
+
+<a name="python" />
 
 ### Python
 When it comes to programming language, ROS (and hence MDK) widely supports only two languages: C++ and Python. However, most of the MDK code is written in Python, which is why this guide covers Python only.
@@ -82,6 +95,8 @@ Here, `<FUNCTION>` is _callback_ function that will be called every time this RO
 
 Going further, it may be useful to look at the client GUI `(~/mdk/bin/shared/client_gui.py`), the demo code `(~/mdk/share/python/miro2/core/client_demo.py`), or one of the provided examples to see how this works in practice.
 
+<a name="struct" />
+
 ## MDK structure
 
 The MDK (MiRo Developer Kit) is an assortment of code and libraries required to communicate with and program the MiRo robot.
@@ -92,6 +107,7 @@ Inside the MDK there are many useful tools and packages, including:
 * Various tests and utils (`~/mdk/bin/shared`)
 * MiRo-specific Python packages and ROS message definitions (`~/mdk/catkin_ws/src/miro2_msg`)
 
+<a name="worked1" />
 
 ## Worked Example
 ### MiRo playing with the toy ball
@@ -112,6 +128,8 @@ In this program, image processing is employed to detect a blue ball on both came
 Based on the relative position of the ball on the images, MiRo tries to turn so that it faces the ball and then move forward to try and hit it.
 
 Now let's have a look at the code in more detail.
+
+<a name="shebang" />
 ##### 1. Shebang line
 ```python
 #!/usr/bin/env python3
@@ -140,6 +158,8 @@ Doing a double TAB input lists all of the available options.
 If using a custom ROS installation, add  
 `source ~/mdk/catkin_ws/devel/setup.bash` on the next line after `source ~/mdk/setup.bash` in your `.bashrc` profile.
 
+<a name="imports" />
+
 ##### 2. Imports
 ```python
 # Imports
@@ -167,6 +187,8 @@ except ImportError:
 ```
 For convenience, imports are divided into sections, going from the standard and widely-used packages, to ROS and ROS-specific messages, and then to the MDK, built on top of ROS specifically to interface with the MiRo robot.  
 The final import is done separately, since it's sensitive to the Python version; there were changes in the MDK structure when moving from 2 to 3.
+
+
 
 ##### 3. Class attributes
 The main bulk of the program is contained in the attributes and functions of the `MiRoClient` class.  
@@ -499,7 +521,8 @@ Using the code in the `kick_blue_ball.py` script as a template, try making the f
 3. Try merging the turning and moving forward into one single movement. This might be especially useful in the enclosed MiRo Arena, as the ball can keep moving for a quite a long time after a good, clean kick.  
 
 You can edit the provided script or create new Python scripts in the same folder.
-These can then also be run using the same `rosrun` method. 
+These can then also be run using the same `rosrun` method.
+
 =====
 
 This completes the tutorial for the Week 1 lab session.
