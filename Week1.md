@@ -8,6 +8,15 @@
 1. [MDK structure](#struct)
 1. [Worked Example: MiRo playing with the toy ball](#worked1)
     1. [Shebang line](#shebang)
+    1. [Imports](#imports)
+    1. [Class attributes](#class)
+    1. [Initialisation](#init)
+    1. [Main loop](#main)
+    1. [Action 1: Looking for ball](#action1)
+    1. [Action 2: Locking onto the ball](#action2)
+    1. [Action 3: Kicking the ball](#action3)
+    1. [Appendix: Detecting the ball](#appndx)
+1. [Exercises](#exrcs)
 
 <a name="demo" />
 
@@ -130,6 +139,7 @@ Based on the relative position of the ball on the images, MiRo tries to turn so 
 Now let's have a look at the code in more detail.
 
 <a name="shebang" />
+
 ##### 1. Shebang line
 ```python
 #!/usr/bin/env python3
@@ -188,7 +198,7 @@ except ImportError:
 For convenience, imports are divided into sections, going from the standard and widely-used packages, to ROS and ROS-specific messages, and then to the MDK, built on top of ROS specifically to interface with the MiRo robot.  
 The final import is done separately, since it's sensitive to the Python version; there were changes in the MDK structure when moving from 2 to 3.
 
-
+<a name="class" />
 
 ##### 3. Class attributes
 The main bulk of the program is contained in the attributes and functions of the `MiRoClient` class.  
@@ -201,6 +211,8 @@ SLOW = 0.1  # Radial speed when turning on the spot (rad/s)
 FAST = 0.4  # Linear speed when kicking the ball (m/s)
 DEBUG = False  # Set to True to enable debug views of the cameras
 ```
+
+<a name="init" />
 
 ##### 4. Initialisation
 This is very the first thing that happens when the script is called. Here, we set up publishers, subscribers and their callbacks that are required to communicate with other nodes on the ROS network, as well as some variables to help transport information between topics.  
@@ -257,6 +269,8 @@ def __init__(self):
 The `reset_head_pose` function makes sure that MiRo's head is not tilted to any one side.
 If that would be the case, getting the correct position of the ball on the image would have to account also for the roll angle of the cameras.
 
+<a name="main" />
+
 ##### 5. Main loop
 In the main loop, MiRo cycles between three behaviours via the `status_code` variable:
   1. Turning on the spot if it doesn't see a blue ball.
@@ -299,6 +313,8 @@ while not rospy.core.is_shutdown():
     rospy.sleep(self.TICK)
 ```
 
+<a name="action1" />
+
 ##### 6. Action 1: Looking for ball
 First thing that happens upon `look_for_ball` action selection is lowering of the `just_switched` flag to prevent printing the same message over and over again.
 Then, MiRo checks if a new frame has arrived from the cameras (remember, those are _unrelated_ and _asynchronous_ events!), and if so, calls the `detect_ball` function (which will be explained later).
@@ -328,6 +344,8 @@ def look_for_ball(self):
         self.just_switched = True
 
 ```
+
+<a name="action2" />
 
 ##### 7. Action 2: Locking onto the ball
 The second action, `lock_onto_ball` is very similar to the first one, but with added conditions that check which cameras see the ball.
@@ -379,6 +397,8 @@ def lock_onto_ball(self, error=25):
         self.just_switched = True
 ```
 
+<a name="action3" />
+
 ##### 8. Action 3: Kicking the ball
 The last action is where MiRo (metaphorically) kicks the ball, by simply driving into it.
 The "drive forward" movement lasts for 2 seconds, irrespective of the `self.TICK` value.  
@@ -399,6 +419,8 @@ def kick(self):
         self.status_code = 0  # Back to the default state after the kick
         self.just_switched = True
 ```
+
+<a name="appndx" />
 
 ##### 9. Appendix: Detecting the ball
 Finally, we'll look at the details of the image processing using the OpenCV library that helps detect the ball.
@@ -509,6 +531,8 @@ def detect_ball(self, frame, index):
       # Return a list values [x, y, r] for the largest circle
       return [max_circle[0], max_circle[1], max_circle[2]]
 ```
+
+<a name="exrcs" />
 
 ### Exercises
 Hopefully, this worked example helped you get to grips with the structure and flow of a typical MiRo program.
