@@ -6,7 +6,7 @@
 1. [ROS refresher](#refresh)
     1. [Python](#python)
 1. [MDK structure](#struct)
-1. [Worked Example: MiRo playing with the toy ball][#worked1]
+1. [Worked Example: MiRo playing with the toy ball](#worked1)
     1. [Shebang line](#shebang)
 
 <a name="demo" />
