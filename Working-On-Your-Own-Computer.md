@@ -3,7 +3,7 @@ We have set up the WSL-ROS environment specifically for this COM3528 lab course 
 ## Quick Links
 
 * [Native installation on Ubuntu 20.04](#native-installation-on-Ubuntu-20.04)
-    * [Installing ROS and MDK on Ubuntu 20.04](#installing-ROS-and-MDK-on-Ubuntu-20.04)
+    * [Installing ROS and MDK on Ubuntu 20.04](#installing-ROS-and-MDK-on-Ubuntu-2004)
         * [Installing ROS](#installing-ROS)
         * [Installing MDK](#installing-MDK)
         * [Extras](#extras)
@@ -28,7 +28,7 @@ $ sudo apt upgrade
 $ sudo apt install chrony ntpdate curl build-essential git
 $ sudo ntpdate ntp.ubuntu.com
 ```
-Add **ROS** repo and keys, and install **ROS** packages (the long list in the middle - that is all one line):
+Add **ROS** repo and keys, and install **ROS** packages (make note of the long list - that is all one line):
 ```bash
 $ sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
 $ curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | sudo apt-key add -
@@ -58,19 +58,21 @@ Now you should have the necessary packages in the ROS framework to install MDK.
 
 #### Installing MDK
 1. You can download the latest version of the MDK from CQR's official website via [this link](http://labs.consequentialrobotics.com/download.php?file=mdk_2-210921.tgz).
-1. Move the archive from the Downloads folder to a location of your choice, e.g. `~/src` or `~/pkgs`. You can use the File Explorer (or *Files*, as it is properly called) to move files and create folders.  
+1. Move the archive from the Downloads folder to a location of your choice, e.g. `~/src` or `~/pkgs`. You can use the File Explorer (or *Files*, as it is properly called) to move files and create folders.
+  >**Note:** *This will be the actual MDK location, since the `~/mdk` path you probably got used to by now is only a soft link to this folder created during installation. Be careful not to accidently delete this folder!*
+
 1. Open a terminal window *inside the folder* with the MDK archive and run the following commands:
-```bash
-$ tar -xvzf mdk_2-210921.tgz
-$ cd mdk-210921/bin/script
-$ ./install_mdk.sh
-```
-1. Close and re-open any terminal windows and compile the catkin workspace that you will be using for developing code, as part of the MDK:
-```bash
-$ cd ~/mdk/catkin_ws/
-$ catkin build
-```
-Now you can now test your installation by launching Gazebo and Client GUI as described in [Week 1](#Week1).
+  ```bash
+  $ tar -xvzf mdk_2-210921.tgz
+  $ cd mdk-210921/bin/script
+  $ ./install_mdk.sh
+  ```
+1. Close and re-open any terminal windows and compile the catkin workspace that you will be using for code development, as part of the MDK:
+  ```bash
+  $ cd ~/mdk/catkin_ws/
+  $ catkin build
+  ```
+Now you can now test your installation by launching Gazebo and Client GUI as described in [Week 1](#https://github.com/AlexandrLucas/COM3528/wiki/Week1).
 
 #### Extras
 ##### VS Code
@@ -92,7 +94,7 @@ Install Visual Studio Code:
 ```bash
 $ sudo apt install code
 ```
-Once done, launch vs code, trust the workspace and install the following extensions:
+Once done, launch VS Code, trust the workspace and install the following extensions:
 1. Python
 1. Remote-SSH
 
