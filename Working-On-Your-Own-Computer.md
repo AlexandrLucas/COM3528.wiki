@@ -1,0 +1,68 @@
+We have set up the WSL-ROS environment specifically for this COM3528 lab course to ensure that you have all the right packages and tools available to you. Of course, this requires you to work on a University Managed Computer and - naturally - you may want to be able to work through this course material (and explore further) on your own device instead.
+
+## Quick Links
+
+* [Native installation on Ubuntu 20.04](#Native-installation-on-Ubuntu-20.04)
+    * [Installing ROS and MDK on Ubuntu 20.04](#Installing-ROS-and-MDK-on-Ubuntu-20.04)
+* [Installing on Windows using WSL](#installing-on-windows-using-wsl)
+    * [Running Graphical Applications in WSL on Windows 10](#running-graphical-applications-in-wsl-on-windows-10)
+
+## Native installation on Ubuntu 20.04
+The first option you can go for is to install all the required packages natively on Ubuntu.
+Detailed guidance on how to install Ubuntu 20.04 are out of scope of this guide, but some pointers are given below:
+  * You can download the latest Ubuntu 20.04 image from the [official website](https://ubuntu.com/download/desktop).
+  * You'll need to write that image on a 4GB+ USB flash drive, in order to convert it into a bootable installation drive. We recommend using the [Rufus](https://rufus.ie/en/) software for this purpose.
+  * Boot from the USB flash drive and follow the installation instructions. Detailed explanations of all the options can be found on the web.
+  * If you have an existing Windows installation, it is possible to preserve it by setting up a dual boot configuration. We recommend using **a separate hard drive** for this purpose, rather than trying to fiddle with partitions on a single hard drive.
+
+### Installing ROS and MDK on Ubuntu 20.04
+Further steps below assume you are on Ubuntu 20.04 and are logged in into an account with *sudo* (super-user) privileges.  
+Open the terminal and install the following **ROS** packages (make note of the long list the middle - that is one line):
+```bash
+$ sudo apt update
+$ sudo apt upgrade
+$ sudo apt install chrony ntpdate curl build-essential git
+$ sudo ntpdate ntp.ubuntu.com
+$ sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
+$ curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | sudo apt-key add -
+$ sudo apt update
+
+$ sudo apt install ros-noetic-desktop-full ros-noetic-rqt-* ros-noetic-gazebo-* ros-noetic-joy ros-noetic-teleop-twist-joy ros-noetic-teleop-twist-keyboard ros-noetic-laser-proc ros-noetic-rgbd-launch ros-noetic-rosserial-arduino ros-noetic-amcl ros-noetic-map-server ros-noetic-move-base ros-noetic-rqt* ros-noetic-gmapping ros-noetic-navigation python3-rosdep python3-rosinstall python3-rosinstall-generator python3-wstool build-essential
+
+$ sudo rosdep init
+$ rosdep update
+$ sudo apt autoremove
+$ sudo apt autoclean
+$ sudo reboot
+```
+Now you should have the ROS framework necessary to install MDK (check by running a bare `roscore`).
+
+
+
+
+## Installing on Windows using WSL
+
+Refer to [the Windows Subsystem for Linux Documentation](https://docs.microsoft.com/en-us/windows/wsl/install) for instructions on how to install and use WSL on Windows 10 or 11.
+
+Ubuntu 20.04 should be installed by default when you install WSL but if not, or if you want to create an additional WSL distribution then [see here](https://docs.microsoft.com/en-us/windows/wsl/install#change-the-default-linux-distribution-installed).
+
+We'd also recommend installing [the Windows Terminal App](https://docs.microsoft.com/en-us/windows/terminal/install).
+
+Launch your Ubuntu 20.04 distro and then follow [the steps outlined above](#installing-ros-and-the-com2009-packages-on-ubuntu-2004) above.
+
+Graphical Applications are only supported natively in WSL when running on Windows 11 so if you're running Windows 10, then you will need to follow the additional steps below to get GUI apps (such as Gazebo and RViz) working...
+
+### Running Graphical Applications in WSL on Windows 10
+
+First, you'll need to install the [VcXsrv Windows X Server](https://sourceforge.net/projects/vcxsrv/). You'll need to make sure you have this running before trying to launch any GUI applications from WSL (Gazebo simulations etc.) To make this easier, we've created [a configuration file](https://drive.google.com/file/d/19_ScBc8rVHwXTR2CRogwHArYqCc0ZAbD/view?usp=sharing). Download this file, save it on your desktop and double click it to launch an X Server on your machine with the appropriate configurations. Once launched, an icon should be visible in your notification tray in the bottom right-hand corner of the Windows Desktop:
+
+<p align="center">
+  <img src="figures/common/xlaunch_icon.png">
+</p>
+
+In Ubuntu, you'll need to then add the following lines to your `~/.bashrc`:
+
+```bash
+export DISPLAY=$(awk '/nameserver / {print $2; exit}' /etc/resolv.conf 2>/dev/null):0
+export LIBGL_ALWAYS_INDIRECT=1
+export GAZEBO_IP=127.0.0.1
