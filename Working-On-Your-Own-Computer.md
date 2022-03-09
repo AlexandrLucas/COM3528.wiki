@@ -72,11 +72,12 @@ Now you should have the necessary packages in the ROS framework to install MDK.
   $ cd ~/mdk/catkin_ws/
   $ catkin build
   ```
-Now you can now test your installation by launching Gazebo and Client GUI as described in [Week 1](#https://github.com/AlexandrLucas/COM3528/wiki/Week1).
+Now you can test your installation by launching Gazebo and Client GUI as described in [Week 1](#https://github.com/AlexandrLucas/COM3528/wiki/Week1).
 
 #### Extras
 ##### VS Code
-Based on the instructions from [here](https://linuxize.com/post/how-to-install-visual-studio-code-on-ubuntu-20-04/):
+Based on the instructions from [here](https://linuxize.com/post/how-to-install-visual-studio-code-on-ubuntu-20-04/).
+
 Update package index and install dependencies
 ```bash
 $ sudo apt update
@@ -107,7 +108,7 @@ Ubuntu 20.04 should be installed by default when you install WSL but if not, or 
 
 We'd also recommend installing [the Windows Terminal App](https://docs.microsoft.com/en-us/windows/terminal/install).
 
-Launch your Ubuntu 20.04 distro and then follow [the steps outlined above](#installing-ros-and-the-com2009-packages-on-ubuntu-2004) above.
+Launch your Ubuntu 20.04 distro and then follow [the steps outlined above](#installing-ROS-and-MDK-on-Ubuntu-2004) above.
 
 Graphical Applications are only supported natively in WSL when running on Windows 11 so if you're running Windows 10, then you will need to follow the additional steps below to get GUI apps (such as Gazebo and RViz) working...
 
