@@ -2,8 +2,11 @@ We have set up the WSL-ROS environment specifically for this COM3528 lab course 
 
 ## Quick Links
 
-* [Native installation on Ubuntu 20.04](#Native-installation-on-Ubuntu-20.04)
-    * [Installing ROS and MDK on Ubuntu 20.04](#Installing-ROS-and-MDK-on-Ubuntu-20.04)
+* [Native installation on Ubuntu 20.04](#native-installation-on-Ubuntu-20.04)
+    * [Installing ROS and MDK on Ubuntu 20.04](#installing-ROS-and-MDK-on-Ubuntu-20.04)
+        * [Installing ROS](#installing-ROS)
+        * [Installing MDK](#installing-MDK)
+        * [Extras](#extras)
 * [Installing on Windows using WSL](#installing-on-windows-using-wsl)
     * [Running Graphical Applications in WSL on Windows 10](#running-graphical-applications-in-wsl-on-windows-10)
 
@@ -16,6 +19,7 @@ Detailed guidance on how to install Ubuntu 20.04 are out of scope of this guide,
   * If you have an existing Windows installation, it is possible to preserve it by setting up a dual boot configuration. We recommend using **a separate hard drive** for this purpose, rather than trying to fiddle with partitions on a single hard drive.
 
 ### Installing ROS and MDK on Ubuntu 20.04
+#### Installing ROS
 Further steps below assume you are on Ubuntu 20.04 and are logged in into an account with *sudo* (super-user) privileges.  
 Open the terminal and install the following **ROS** packages (make note of the long list the middle - that is one line):
 ```bash
@@ -35,9 +39,54 @@ $ sudo apt autoremove
 $ sudo apt autoclean
 $ sudo reboot
 ```
-Now you should have the ROS framework necessary to install MDK (check by running a bare `roscore`).
+Install catkin_tools and other MDK dependencies
+```bash
+$ sudo apt install-python3-pip
+Verify:
+$ pip3 --version
+pip 20.0.2 from /usr/lib/python3/dist-packages/pip (python 3.8)
+$ sudo apt install python3-catkin-tools ffmpeg
+$ sudo pip3 install apriltag
+```
+Now you should have the necessary packages in the ROS framework to install MDK.
 
+#### Installing MDK
+1. You can download the latest version of the MDK from CQR's official website via [this link](http://labs.consequentialrobotics.com/download.php?file=mdk_2-210921.tgz).
+1. Move the archive from the Downloads folder to a location of your choice, e.g. `~/src` or `~/pkgs`. You can use the File Explorer (or *Files*, as it is properly called) to move files and create folders.  
+1. Open a terminal window *inside the folder* with the MDK archive and run the following commands:
+```bash
+$ tar -xvzf mdk_2-210921.tgz
+$ cd mdk-210921/bin/script
+$ ./install_mdk.sh
+$ cd ~/mdk/catkin_ws/
+$ catkin build
+```
+Reopen the terminal windows.
+You can now test your installation by launching Gazebo and Client GUI as described in [Week 1](#Week1).
 
+#### Extras
+##### VS Code
+Based on the instructions from [here](https://linuxize.com/post/how-to-install-visual-studio-code-on-ubuntu-20-04/):
+Update package index and install dependencies
+```bash
+$ sudo apt update
+$ sudo apt install software-properties-common apt-transport-https wget
+```
+Import the Microsoft GPG key:
+```bash
+$ wget -q https://packages.microsoft.com/keys/microsoft.asc -O- | sudo apt-key add -
+```
+Enable the Visual Studio Code repository:
+```bash
+$ sudo add-apt-repository "deb [arch=amd64] https://packages.microsoft.com/repos/vscode stable main"
+```
+Install Visual Studio Code:
+```bash
+$ sudo apt install code
+```
+Once done, launch vs code, trust the workspace and install the following extensions:
+1. Python
+1. Remote-SSH
 
 
 ## Installing on Windows using WSL

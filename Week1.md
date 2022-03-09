@@ -30,7 +30,7 @@ You'll need to have three terminal windows (or tabs) opened and execute the foll
 
 Now you should be able to see MiRo in the arena and be able to control it.
 
-The `miro_sim` command in terminals 2 is a shorthand for changing the folder to the MDK simulator folder `cd ~/mdk/sim` and launching the simulator with `./launch_sim`, while the `miro_gui` commad in terminal 3 is an alias for going to the scripts folder with `cd ~/mdk/bin/shared` and running `./client_gui.py`.
+The `miro_sim` command in terminal 2 is a shorthand for changing the folder to the MDK simulator folder `cd ~/mdk/sim` and launching the simulator with `./launch_sim`, while the `miro_gui` command in terminal 3 is an alias for going to the scripts folder with `cd ~/mdk/bin/shared` and running `./client_gui.py`.
 All the MDK files live in a dedicated (soft-linked) folder, located in the user's home directory: `~/mdk`
 
 > When developing programs be careful to use the MDK catkin workspace at `~/mdk/catkin_ws`, not the TB3 workspace at `~/catkin_ws`!
@@ -336,7 +336,7 @@ def look_for_ball(self):
         image = self.input_camera[index]
         # Run the detect ball procedure
         self.ball[index] = self.detect_ball(image, index)
-    # Once a ball has been detected
+    # If no ball has been detected
     if not self.ball[0] and not self.ball[1]:
         self.drive(self.SLOW, -self.SLOW)
     else:
