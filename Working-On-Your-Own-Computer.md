@@ -21,27 +21,33 @@ Detailed guidance on how to install Ubuntu 20.04 are out of scope of this guide,
 ### Installing ROS and MDK on Ubuntu 20.04
 #### Installing ROS
 Further steps below assume you are on Ubuntu 20.04 and are logged in into an account with *sudo* (super-user) privileges.  
-Open the terminal and install the following **ROS** packages (make note of the long list the middle - that is one line):
+Open the terminal and install the prerequisites
 ```bash
 $ sudo apt update
 $ sudo apt upgrade
 $ sudo apt install chrony ntpdate curl build-essential git
 $ sudo ntpdate ntp.ubuntu.com
+```
+Add **ROS** repo and keys, and install **ROS** packages (the long list in the middle - that is all one line):
+```bash
 $ sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
 $ curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | sudo apt-key add -
 $ sudo apt update
 
 $ sudo apt install ros-noetic-desktop-full ros-noetic-rqt-* ros-noetic-gazebo-* ros-noetic-joy ros-noetic-teleop-twist-joy ros-noetic-teleop-twist-keyboard ros-noetic-laser-proc ros-noetic-rgbd-launch ros-noetic-rosserial-arduino ros-noetic-amcl ros-noetic-map-server ros-noetic-move-base ros-noetic-rqt* ros-noetic-gmapping ros-noetic-navigation python3-rosdep python3-rosinstall python3-rosinstall-generator python3-wstool build-essential
-
+```
+Deploy, clean-up and reboot
+```bash
 $ sudo rosdep init
 $ rosdep update
+$ sudo apt upgrade
 $ sudo apt autoremove
 $ sudo apt autoclean
 $ sudo reboot
 ```
 Install catkin_tools and other MDK dependencies
 ```bash
-$ sudo apt install-python3-pip
+$ sudo apt install python3-pip
 Verify:
 $ pip3 --version
 pip 20.0.2 from /usr/lib/python3/dist-packages/pip (python 3.8)
@@ -58,11 +64,13 @@ Now you should have the necessary packages in the ROS framework to install MDK.
 $ tar -xvzf mdk_2-210921.tgz
 $ cd mdk-210921/bin/script
 $ ./install_mdk.sh
+```
+1. Close and re-open any terminal windows and compile the catkin workspace that you will be using for developing code, as part of the MDK:
+```bash
 $ cd ~/mdk/catkin_ws/
 $ catkin build
 ```
-Reopen the terminal windows.
-You can now test your installation by launching Gazebo and Client GUI as described in [Week 1](#Week1).
+Now you can now test your installation by launching Gazebo and Client GUI as described in [Week 1](#Week1).
 
 #### Extras
 ##### VS Code
