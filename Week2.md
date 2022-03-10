@@ -13,6 +13,7 @@
   * [Available IDE](#available-IDE)
 * [ROS on the Robot](#ros-on-the-robot)
   * [Example: K-bandit](#k-bandit)
+  
 ## Introduction
 
 In [Week 1](Week1) you've overviewed the basics of the MDK and hopefully refreshed in your memory some of the ROS concepts, using the *simulated* MiRo and the *WSL-ROS* environment.

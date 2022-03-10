@@ -555,5 +555,5 @@ This completes the tutorial for the Week 1 lab session.
 <p align="center">
   <strong>Navigating This Wiki:</strong><br />
   <a href="Getting-Started">← Getting Started </a> |
-  <a href="Week1">Week 2: Working with the Real MiRos →</a>
+  <a href="Week2">Week 2: Working with the Real MiRos →</a>
 </p>
