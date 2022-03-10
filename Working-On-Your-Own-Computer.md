@@ -1,6 +1,6 @@
 We have set up the WSL-ROS environment specifically for this COM3528 lab course to ensure that you have all the right packages and tools available to you.
 Of course, this requires you to work on a University Managed Computer and - naturally - you may want to be able to work through this course material (and explore further) on your own device instead.
-  >**Note:** *Please be aware that you won't be able to connect to physical MiRos from your own computer due to network restrictions!*
+>**Note:** *Please be aware that you won't be able to connect to physical MiRos from your own computer due to network restrictions!*
 
 ## Quick Links
 

@@ -12,7 +12,7 @@
   * [Wi-Fi](#wi-fi)
   * [Available IDE](#available-IDE)
 * [ROS on the Robot](#ros-on-the-robot)
-
+  * [Example: K-bandit](#k-bandit)
 ## Introduction
 
 In [Week 1](Week1) you've overviewed the basics of the MDK and hopefully refreshed in your memory some of the ROS concepts, using the *simulated* MiRo and the *WSL-ROS* environment.
@@ -72,7 +72,7 @@ Next, there are **three important things** you need to do...
 ### Thing 1: Enabling *'MiRo Mode'*
 
 You might remember using the laptops as part of the *COM2009* labs to connect with the Turtlebot 3 robots, and indeed our robot laptops are also setup to work with them.
-To enable ease of interoperability, we've implemented a quick switch between the two different modes that the laptops can operate in: *'MiRo Mode'* and *'Waffle Mode'*.
+For interoperability, we've implemented a quick switch between the two different modes that the laptops can operate in: *'MiRo Mode'* and *'Waffle Mode'*.
 
 Clearly, we will want to use the former, so make sure the laptop is indeed in MiRo Mode by opening up an Ubuntu Terminal Window on the laptop (using the `Ctrl+Alt+T` keyboard shortcut) and running the following command:
 ```bash
@@ -151,6 +151,8 @@ Credentials for DIA-LAB should have already been set on the laptops, allowing yo
 If you do want to connect the laptop to the internet temporarily, then you can also connect it to *'eduroam'*, but be aware that this will break any ROS network that may be running between the laptop and a robot.
 Credentials for eduroam have already been setup too, so you should be able to connect the laptop to it straight away, but - once again - speak to the teaching team if you are having any issues.
 
+>**Note:** *Please be aware that due to network restriction only the Diamond devices can connect to the DIA-LAB!*
+
 ### Available IDE
 
 *Visual Studio Code* is installed on the laptops for you to use when writing/editing your Python ROS nodes.
@@ -163,6 +165,52 @@ Launch VS Code from any terminal by simply typing `code`, or you could also laun
 <a name="robot_bringup" />
 
 ## ROS on the Robot
+If you haven't already, now would be a good time to turn on your MiRo robot (please speak to a GTA if you haven't received one).
+As you might remember from COM1005 labs, MiRos take some time to load.
+A good indication of a successful boot process is when MiRo starts to speak its IP address.
+
+>**Note:** *Sometimes the robot fails to load the ROS bridge or connect to the DIA-LAB. If you haven't heard anything from the robot in about one minute, it might be a good idea to reboot it using the ON-OFF switch.*
+
+Note the last digits of the IP address, this is the number that you will use for the `pair_with_miro` command.
+
+Once everything is set up and ready, open a new terminal and run the `rostopic list` command.
+This is a quick way to check if a ROS network connection has been successfully established, as you should be able to see a list of ROS topics that are currently run on the robot.
+
+### Example: K-bandit
+Now let's try running a program to showcase the functionality of the real robot.
+You can use the famous example of reinforcement learning, the so-called K-bandit problem, which is provided in the COM3528 code repo.
+  1. Go to the MDK catkin workspace
+  ```bash
+  cd ~/mdk/catkin_ws/src
+  ```
+  1. Clone the COM3528 code repo
+  ```bash
+  git clone https://github.com/AlexandrLucas/COM3528/
+  ```
+  1. Move the individual packages in that repo up on level, so that they are located in the `src` folder
+  ```bash
+  mv COM3528/* .
+  ```
+  1. Allow the Python scripts to be executable:
+  ```bash
+  chmod +x com3528_examples/src/*
+  ```
+  1. Build the workspace
+  ```bash
+  catkin build
+  ```
+
+Re-open the terminal window and run the script using the `rosrun` command:
+```bash
+rosrun com3528_examples k_bandit.py
+```
+This program illustrates a simple action selection mechanism inspired by the K-bandit problem.
+Initially, MiRo performs one of the following actions on random, namely: wiggle ears, wag tail, rotate, turn on LEDs and simulate a Braitenberg 2a Vehicle based on the overall light level.
+While an action is being executed, stroking MiRo's head will reinforce that action, while stroking MiRo's body will inhibit it, by increasing or reducing the probability of this action being picked in the future.
+
+You can open the source code for `k_bandit.py` in VS code and have a look at the comments to get a better idea of how it works.
+
+>**Exercise:** *Try to add more actions to the existing repertoire or modify existing ones*
 
 =====
 
