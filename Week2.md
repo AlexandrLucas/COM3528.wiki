@@ -6,6 +6,12 @@
   * [Turning the Robots On and Off](#turning-the-Robots-On-and-Off)
   * [On-board and Off-board Deployment](#on-board-and-off-board-deployment)
 * [Working with the *Robot Laptops*](#working-with-the-Robot-Laptops)
+  * [Thing 1: Enabling MiRo Mode](#thing-1-Enabling-MiRo-Mode)
+  * [Thing 2: Enabling Real Robot Mode](#thing-2-Enabling-Real-Robot-Mode)
+  * [Thing 3: Pairing the Laptop with a Robot](#thing-3-Pairing-the-Laptop-with-a-Robot)
+  * [Wi-Fi](#wi-fi)
+  * [Available IDE](#available-IDE)
+* [ROS on the Robot](#ros-on-the-robot)
 
 ## Introduction
 
@@ -116,13 +122,13 @@ Do as instructed and re-source your environment now:
 
 Once you've done all three of these things, it's a good idea to **close down the terminal window.** Don’t worry if you see a pop-up message saying that "there is a process still running," just click the "Close Terminal" button to proceed. Every new terminal window you open from now on should have the correct settings applied, so you're good to go!
 
-### WiFi
+### Wi-Fi
 
 <!-- <a name="ntp" />
 
 **Step 1:**
 
-Connect the laptop to the *eduroam* WiFi network by clicking on the WiFi symbol in the top right-hand corner of the laptop screen and selecting *eduroam* from the list of available networks. Credentials have already been set up, so the laptop should connect straight away. Speak to a member of the teaching team if this doesn't happen.
+Connect the laptop to the *eduroam* Wi-Fi network by clicking on the Wi-Fi symbol in the top right-hand corner of the laptop screen and selecting *eduroam* from the list of available networks. Credentials have already been set up, so the laptop should connect straight away. Speak to a member of the teaching team if this doesn't happen.
 
 Once connected, open up a new Terminal Instance on the laptop (using the `Ctrl+Alt+T` keyboard shortcut again). We will refer to this as **[TERMINAL 1]**. In this terminal, run the following command:
 
