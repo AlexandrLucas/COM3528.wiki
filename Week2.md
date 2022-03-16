@@ -180,17 +180,17 @@ This is a quick way to check if a ROS network connection has been successfully e
 ### Example: K-bandit
 Now let's try running a program to showcase the functionality of the real robot.
 You can use the famous example of reinforcement learning, the so-called K-bandit problem, which is provided in the COM3528 code repo.
-  1. Go to the MDK catkin workspace
+1. Go to the MDK catkin workspace
   ```bash
-  cd ~/mdk/catkin_ws/src
+  $ cd ~/mdk/catkin_ws/src
   ```
-  1. Clone the COM3528 code repo
+1. Clone the COM3528 code repo
   ```bash
-  git clone https://github.com/AlexandrLucas/COM3528/
+  $ git clone https://github.com/AlexandrLucas/COM3528/
   ```
-  1. Build the workspace
+1. Build the workspace
   ```bash
-  catkin build
+  $ catkin build
   ```
 
 Re-open the terminal window and run the script using the `rosrun` command:
