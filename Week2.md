@@ -195,7 +195,7 @@ You can use the famous example of reinforcement learning, the so-called K-bandit
 
 Re-open the terminal window and run the script using the `rosrun` command:
 ```bash
-rosrun com3528_examples k_bandit.py
+$ rosrun com3528_examples k_bandit.py
 ```
 This program illustrates a simple action selection mechanism inspired by the K-bandit problem.
 Initially, MiRo performs one of the following actions on random, namely: wiggle ears, wag tail, rotate, turn on LEDs and simulate a Braitenberg 2a Vehicle based on the overall light level.
