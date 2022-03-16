@@ -188,10 +188,6 @@ You can use the famous example of reinforcement learning, the so-called K-bandit
   ```bash
   git clone https://github.com/AlexandrLucas/COM3528/
   ```
-  1. Clean the workspace (select 'Yes') 
-  ```bash
-  catkin clean
-  ```
   1. Build the workspace
   ```bash
   catkin build
