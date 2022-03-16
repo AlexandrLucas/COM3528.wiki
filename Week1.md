@@ -120,17 +120,23 @@ Inside the MDK there are many useful tools and packages, including:
 
 ## Worked Example
 ### MiRo playing with the toy ball
-Clone and compile the MiRo2 Examples repo from the <a href="https://github.com/MiRo-projects">MiRo-Projects</a> GitHub page:
+You should have three terminal windows open from previously, running ROS core, Gazebo simulator and Client GUI, respectively.
+Stop the third one with CTRL+C.
+Clone and compile the COM3528 code repo, and then 'source' so that ROS knows about the new package:
 ```bash
-$ cd ~/mdk/catkin_ws/src
-$ git clone https://github.com/MiRo-projects/miro2_examples/
-$ catkin build
-$ src
+[Terminal 3] $ cd ~/mdk/catkin_ws/src
+[Terminal 3] $ git clone https://github.com/AlexandrLucas/COM3528
+[Terminal 3] $ catkin build
+[Terminal 3] $ src
 ```
-You should have three terminal windows open from previously, with ROS core, Gazebo simulator and Client GUI, respectively. Stop the third one with CTRL-C and run the `kick_blue_ball.py`.
+Now run the `kick_blue_ball.py` script, either directly:
 ```bash
-[Terminal 3] $ roscd miro2_examples/src
+[Terminal 3] $ roscd com3528_examples/src
 [Terminal 3] $ python3 kick_blue_ball.py
+```
+or using `rosrun`:
+```bash
+[Terminal 3] $ rosrun com3528_examples kick_blue_ball.py
 ```
 
 In this program, image processing is employed to detect a blue ball on both camera images.  
