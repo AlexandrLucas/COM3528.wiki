@@ -13,7 +13,7 @@
   * [Available IDE](#available-IDE)
 * [ROS on the Robot](#ros-on-the-robot)
   * [Example: K-bandit](#k-bandit)
-  
+
 ## Introduction
 
 In [Week 1](Week1) you've overviewed the basics of the MDK and hopefully refreshed in your memory some of the ROS concepts, using the *simulated* MiRo and the *WSL-ROS* environment.
@@ -188,13 +188,9 @@ You can use the famous example of reinforcement learning, the so-called K-bandit
   ```bash
   git clone https://github.com/AlexandrLucas/COM3528/
   ```
-  1. Move the individual packages in that repo up on level, so that they are located in the `src` folder
+  1. Clean the workspace (select 'Yes') 
   ```bash
-  mv COM3528/* .
-  ```
-  1. Allow the Python scripts to be executable:
-  ```bash
-  chmod +x com3528_examples/src/*
+  catkin clean
   ```
   1. Build the workspace
   ```bash
