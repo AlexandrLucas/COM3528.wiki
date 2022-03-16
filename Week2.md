@@ -201,7 +201,7 @@ This program illustrates a simple action selection mechanism inspired by the K-b
 Initially, MiRo performs one of the following actions on random, namely: wiggle ears, wag tail, rotate, turn on LEDs and simulate a Braitenberg 2a Vehicle based on the overall light level.
 While an action is being executed, stroking MiRo's head will reinforce that action, while stroking MiRo's body will inhibit it, by increasing or reducing the probability of this action being picked in the future.
 
-You can open the source code for `k_bandit.py` in VS code and have a look at the comments to get a better idea of how it works.
+You can open the source code for `k_bandit.py` in VS Code and have a look at the comments to get a better idea of how it works.
 
 >**Exercise:** *Try to add more actions to the existing repertoire or modify existing ones*
 
