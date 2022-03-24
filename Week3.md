@@ -3,7 +3,7 @@
 ### Quick Links
 * [Introduction](#introduction)
   * [Gazebo and ROS Bridge](#gazebo-and-ros-bridge)
-  * [Roslaunch file structure](#roslaunch-file-structure)
+  * [Roslaunch file structure in MDK](#roslaunch-file-structure-in-MDK)
 
 ## Introduction
 
@@ -41,7 +41,7 @@ There are two methods to start Gazebo with an exposed ROS bridge:
   ```
   (no more `roscore` and `miro_sim`, yay!)
 
-### Roslaunch file structure for MDK
+### Roslaunch file structure in MDK
 It is useful to have a look at a typical launch file in more detail, as there are some parameters that haven't been covered in COM2009.
 The following are snippets from `sim_move_ball.launch`.
 1. Since some of the assets in MDK live in their own dedicated folder, it is necessary to inform ROS where those assets are. One of the easiest ways of doing this is to set up the paths as environment variables inside the launch file:
