@@ -4,6 +4,7 @@
 * [Introduction](#introduction)
   * [Gazebo and ROS Bridge](#gazebo-and-ros-bridge)
   * [Roslaunch file structure in MDK](#roslaunch-file-structure-in-MDK)
+  * [Controlling multiple MiRos in simulation](#controlling-multiple-MiRos-in-simulation)
 
 ## Introduction
 
@@ -80,6 +81,58 @@ The following are snippets from `sim_move_ball.launch`.
     respawn="true"
 />
 ```
+
+### Controlling multiple MiRos in simulation
+In some projects you will need to control more than one MiRo in simulation.
+This section will explain how to do this with the help of roslaunch files and [ROS namespaces](http://wiki.ros.org/Names).  
+The COM3528 examples repo has a template launch file for this purpose, called `sim_football.launch`. Launching this file will start Gazebo with three MiRos placed on the football pitch, with the MiRos named sequentially as `miro01`, `miro02` and `miro03`. The relevant snippet from the `football_pitch.world` is given below
+```xml
+<include>
+  <name>miro01</name>
+  <uri>model://miro_model</uri>
+  <pose>0 0 0 0 0 0</pose>
+</include>
+
+<include>
+  <name>miro02</name>
+  <uri>model://miro_model</uri>
+  <pose>-0.5 0.2 0.05 0 0 0.5</pose>
+</include>
+
+<include>
+  <name>miro03</name>
+  <uri>model://miro_model</uri>
+  <pose>0.5 0.2 0.05 0 0 -0.5</pose>
+</include>
+```
+Once the world loads, the `kick_blue_ball.py` script will launch to control each MiRo independently.
+This is gonna get messy! 😀
+
+So how is this done? Let's have a look at the relevant part of `sim_football.launch`:
+```xml
+<!-- MiRo1 behaviour -->
+<env name="MIRO_ROBOT_NAME" value="miro01" />
+<node ns="miro01" name="kick_blue_ball_01" pkg="com3528_examples" type="kick_blue_ball.py" />
+
+<!-- MiRo2 behaviour -->
+<env name="MIRO_ROBOT_NAME" value="miro02" />
+<node ns="miro02" name="kick_blue_ball_02" pkg="com3528_examples" type="kick_blue_ball.py" />
+
+<!-- MiRo3 behaviour -->
+<env name="MIRO_ROBOT_NAME" value="miro03" />
+<node ns="miro03" name="kick_blue_ball_03" pkg="com3528_examples" type="kick_blue_ball.py" />
+```
+
+The key principle here is to _temporarily_ change the value of the `MIRO_ROBOT_NAME` environment variable using the `<env>` tag and feed that value to the `kick_blue_ball.py` node.  
+Recall that we use that robot's name in the script's initialisation
+```python
+# Individual robot name acts as ROS topic prefix
+topic_base_name = "/" + os.getenv("MIRO_ROBOT_NAME")
+```  
+and thus we can separate the three MiRos into distinct namespaces.
+Now run `rostopic list` to check how the topics look like in this case. 
+
+>**Note:** *All you have to remember in such a setting is to prefix all the topics for your publishers and subscribers with the correct MiRo name.*
 
 =====
 
