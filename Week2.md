@@ -212,4 +212,5 @@ This completes the tutorial for the Week 2 lab session.
 <p align="center">
   <strong>Navigating This Wiki:</strong><br />
   <a href="Week1">← Week 1: MDK Overview </a> |
+  <a href="Week3">Week 3: MDK: Advanced Features → </a>
 </p>
