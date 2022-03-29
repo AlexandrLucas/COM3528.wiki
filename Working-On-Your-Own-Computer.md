@@ -2,6 +2,8 @@ We have set up the WSL-ROS environment specifically for this COM3528 lab course 
 Of course, this requires you to work on a University Managed Computer and - naturally - you may want to be able to work through this course material (and explore further) on your own device instead.
 >**Note:** *Please be aware that you won't be able to connect to physical MiRos from your own computer due to network restrictions!*
 
+### **[Update]** You can use the installer script available [here](https://github.com/tom-howard/tuos_robotics/tree/main/students), to automate the installation process that is described below (except VS Code).
+
 ## Quick Links
 
 * [Native installation on Ubuntu 20.04](#native-installation-on-Ubuntu-20.04)
